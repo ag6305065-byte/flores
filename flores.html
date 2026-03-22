@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No dudes de ti</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #071318, #13222a, #1d3642); 
+            color: #ffffff;
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Estrellitas de fondo */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.4;
+            animation: twinkle 4s infinite linear alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(1); }
+            100% { opacity: 0.7; transform: scale(1.02); }
+        }
+
+        /* Texto brillante y responsivo */
+        h1 {
+            position: relative;
+            z-index: 1;
+            margin-top: 8vh;
+            font-size: clamp(1.8rem, 5vw, 3rem); 
+            padding: 0 20px;
+            font-style: italic;
+            font-weight: 300;
+            color: #ffeb3b;
+            text-shadow: 0 0 15px rgba(255, 235, 59, 0.6), 0 0 30px rgba(255, 235, 59, 0.2);
+        }
+
+        /* Jardín contenedor */
+        .garden {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 15px; /* Flores más juntitas */
+            height: 250px;
+            margin: 20px 0;
+            width: 100%;
+            max-width: 800px;
+            flex-wrap: nowrap;
+        }
+
+        /* 1. Animación de crecer desde el suelo */
+        .flower-grow {
+            transform-origin: bottom center;
+            transform: scale(0); /* Ocultas al inicio */
+            opacity: 0;
+            animation: growUp 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes growUp {
+            0% { transform: scale(0) translateY(100px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* Control de tiempos para que salgan una por una */
+        .d1 { animation-delay: 0.2s; }
+        .d2 { animation-delay: 0.4s; }
+        .d3 { animation-delay: 0.6s; }
+        .d4 { animation-delay: 0.8s; }
+        .d5 { animation-delay: 1.0s; }
+        .d6 { animation-delay: 1.2s; }
+        .d7 { animation-delay: 1.4s; }
+        .d8 { animation-delay: 1.6s; }
+
+        /* 2. Tamaños distintos y alturas */
+        .sz-1 { transform: scale(0.85); margin-bottom: 5px; }
+        .sz-2 { transform: scale(1.15); margin-bottom: -15px; }
+        .sz-3 { transform: scale(0.95); margin-bottom: 0px; }
+        .sz-4 { transform: scale(1.3); margin-bottom: -25px; }
+        .sz-5 { transform: scale(0.8); margin-bottom: 10px; }
+        .sz-6 { transform: scale(1.1); margin-bottom: -10px; }
+
+        /* 3. Animación de mecerse con el viento */
+        .flower-sway {
+            position: relative;
+            transform-origin: bottom center;
+        }
+
+        .sw1 { animation: sway 3.5s ease-in-out infinite alternate; }
+        .sw2 { animation: sway 4.2s ease-in-out infinite alternate-reverse; }
+        .sw3 { animation: sway 3.8s ease-in-out infinite alternate; }
+        .sw4 { animation: sway 4.8s ease-in-out infinite alternate-reverse; }
+
+        @keyframes sway {
+            0% { transform: rotate(-12deg); }
+            100% { transform: rotate(12deg); }
+        }
+
+        /* Dibujo de la flor */
+        .stem {
+            width: 5px;
+            height: 140px;
+            background-color: #689f38;
+            margin: 0 auto;
+            border-radius: 4px;
+            box-shadow: inset -1px 0 2px rgba(0,0,0,0.4);
+        }
+
+        .flower-head {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 70px;
+        }
+
+        .petal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 28px;
+            height: 45px;
+            background: #ffe082; 
+            border: 1px solid #ffb300;
+            border-radius: 50% 50% 20% 20%;
+            transform-origin: 50% 100%;
+            box-shadow: 0 0 6px rgba(255, 213, 79, 0.4);
+            margin-top: -45px; 
+            margin-left: -14px;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(45deg); }
+        .petal:nth-child(3) { transform: rotate(90deg); }
+        .petal:nth-child(4) { transform: rotate(135deg); }
+        .petal:nth-child(5) { transform: rotate(180deg); }
+        .petal:nth-child(6) { transform: rotate(225deg); }
+        .petal:nth-child(7) { transform: rotate(270deg); }
+        .petal:nth-child(8) { transform: rotate(315deg); }
+
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 26px;
+            height: 26px;
+            background-color: #4e342e;
+            border-radius: 50%;
+            border: 2px solid #3e2723;
+        }
+
+        /* Estilos del reproductor de video */
+        .video-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 650px;
+            margin: 0px auto 60px;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+
+    <h1>"y en la noche mas oscura no dudes de ti"</h1>
+
+    <div class="garden">
+        <div class="flower-grow d1"><div class="sz-1"><div class="flower-sway sw1">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div><div class="stem"></div>
+        </div></div></div>
+
+        <div class="flower-grow d2"><div class="sz-3"><div class="flower-sway sw2">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div><div class="stem"></div>
+        </div></div></div>
+
+        <div class="flower-grow d3"><div class="sz-6"><div class="flower-sway sw3">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div><div class="stem"></div>
+        </div></div></div>
+
+        <div class="flower-grow d4"><div class="sz-4"><div class="flower-sway sw4">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div><div class="stem"></div>
+        </div></div></div>
+
+        <div class="flower-grow d5"><div class="sz-2"><div class="flower-sway sw1">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div><div class="stem"></div>
+        </div></div></div>
+
+        <div class="flower-grow d6"><div class="sz-5"><div class="flower-sway sw2">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div><div class="stem"></div>
+        </div></div></div>
+
+        <div class="flower-grow d7"><div class="sz-3"><div class="flower-sway sw3">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div><div class="stem"></div>
+        </div></div></div>
+
+        <div class="flower-grow d8"><div class="sz-1"><div class="flower-sway sw4">
+            <div class="flower-head">
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+                <div class="center"></div>
+            </div><div class="stem"></div>
+        </div></div></div>
+    </div>
+
+    <div class="video-wrapper">
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/qvD5acTX_bA" 
+                title="Reproductor del Video" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</body>
+</html>
